@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CircleLab · Interactive geometry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#142646;font:16px/1.45 system-ui,sans-serif}
+header{background:#112343;color:white}header div,main{width:min(1160px,94%);margin:auto;display:flex;align-items:center}
+header div{height:72px;gap:12px}strong{font-size:24px;letter-spacing:-1px}header span{margin-left:auto;color:#c3d3f4;font-size:14px}
+main{gap:24px;align-items:stretch;padding:26px 0}section,aside{background:white;border:1px solid #dae1ec;border-radius:18px;box-shadow:0 4px 16px #10356206}
+section{flex:1;min-width:0;display:grid;place-items:center;position:relative;overflow:hidden}
+canvas{width:min(100%,max(510px,calc(100vh - 144px)));aspect-ratio:1;display:block;touch-action:none;cursor:crosshair}
+aside{width:350px;padding:24px;display:flex;flex-direction:column;gap:18px}button{font:inherit;font-weight:600;cursor:pointer;border-radius:9px;border:1px solid #d7dfec;padding:11px;background:white;color:#22385d}
+button:hover{background:#edf4ff}button:focus-visible{outline:3px solid #6fa4fc}
+nav,.row{display:flex;gap:8px}nav{background:#eef2f8;padding:4px;border-radius:12px}nav button{border:0;font-size:15px;background:transparent}
+button[aria-pressed=true],#generate{background:#2056d6;color:white}#generate:hover,button[aria-pressed=true]:hover{background:#1745b4}
+button{flex:1}h1{font-size:25px;letter-spacing:-.8px;line-height:1.22;margin:3px 0 8px}p{margin:0;color:#506380}#hint{min-height:48px}
+#msg{color:#1848ad;background:#eff5ff;border-radius:10px;padding:12px 14px;font-size:15px}
+dl{margin:0;font-size:15px}dl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e8edf5}dt{color:#506380}dd{margin:0;font:600 16px/1.4 monospace}
+#legend{display:flex;flex-wrap:wrap;gap:10px 16px;color:#4a5e7b;font-size:14px}i{display:inline-block;vertical-align:middle;width:18px;border-top:3px solid #225cdd;margin-right:7px}i.red{border-top:2px solid #dc3646}i.dot{width:9px;height:9px;background:blue;border:0;border-radius:50%}
+.row{margin-top:auto}.row button{font-size:15px}footer{font-size:13px;color:#536783;text-align:center}kbd{font:inherit;background:#f2f5fa;padding:1px 5px;border-radius:4px}
+[hidden]{display:none!important}
+@media(max-width:800px){main{flex-direction:column;gap:12px;padding:12px 0}header div{height:54px}header span{font-size:12px}aside{width:100%;padding:16px;gap:12px}canvas{width:min(100%,56vh)}h1{font-size:21px}#hint{min-height:0}footer{display:none}.row{order:-1}nav{order:-2}#generate{order:-1;flex:auto}dl{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}dl div{font-size:13px}dd{font-size:13px}}
+</style>
+<header><div><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="14" stroke="#86b7ff" stroke-width="2"/><circle cx="18" cy="18" r="9" stroke="white" stroke-dasharray="1 5" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="18" r="3" fill="#86b7ff"/></svg><strong>CircleLab</strong><span>20 × 20 &nbsp; / &nbsp; Interactive geometry</span></div></header>
+<main>
+<section><canvas id="board" width="700" height="700" aria-label="20 by 20 grid. Drag a circle or select points in Best fit mode."></canvas></section>
+<aside>
+<nav><button id="raster" aria-pressed="true">Rasterize</button><button id="fit" aria-pressed="false">Best fit</button></nav>
+<div><h1 id="title">Circle rasterization</h1><p id="hint">Press and drag from the center. Release to highlight the circumference.</p></div>
+<div role="status" id="msg">Loading geometry…</div>
+<dl id="data"></dl><div id="legend"></div>
+<button id="generate" hidden>Fit circle</button>
+<div class="row"><button id="example">Try example</button><button id="clear">Clear all</button></div>
+<footer><kbd>1</kbd> <kbd>2</kbd> Mode &nbsp; <kbd>G</kbd> Fit &nbsp; <kbd>C</kbd> Clear</footer>
+</aside></main>
+<script src="app.js"></script></html>
